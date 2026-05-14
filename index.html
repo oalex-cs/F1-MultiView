@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Block 2 replay engine for the F1 Race Engineer Console."
+    />
+    <title>F1 Race Engineer Console</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="command-rail" aria-label="Console controls">
+        <header class="brand-block">
+          <span class="brand-code">F1</span>
+          <h1>Race Engineer Console</h1>
+          <p>Block 2 replay engine</p>
+        </header>
+
+        <nav class="rail-tabs" id="viewTabs" aria-label="Primary views"></nav>
+
+        <section class="rail-section" aria-labelledby="sessionControlsTitle">
+          <h2 id="sessionControlsTitle">Session controls</h2>
+          <label class="field">
+            <span>Session</span>
+            <select id="sessionSelect" name="session"></select>
+          </label>
+          <label class="field">
+            <span>Driver</span>
+            <select id="driverSelect" name="driver"></select>
+          </label>
+          <div class="button-row" aria-label="Run controls">
+            <button id="runToggle" type="button">Pause</button>
+            <button id="nextLap" type="button">Next lap</button>
+          </div>
+        </section>
+
+        <section class="rail-section" aria-labelledby="workspaceTitle">
+          <h2 id="workspaceTitle">Workspace</h2>
+          <dl class="rail-facts">
+            <div>
+              <dt>Data source</dt>
+              <dd>Local sample</dd>
+            </div>
+            <div>
+              <dt>Frame</dt>
+              <dd id="frameReadout">01 / 06</dd>
+            </div>
+            <div>
+              <dt>State</dt>
+              <dd id="runState">Live</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+
+      <main class="workbench">
+        <header class="top-strip">
+          <div>
+            <p class="eyebrow">Brazil 2008 sample replay</p>
+            <h2 id="viewTitle">Race desk</h2>
+          </div>
+          <div class="system-state" aria-label="System status">
+            <span class="state-cell" aria-hidden="true"></span>
+            <span id="systemStateText">Sample stream active</span>
+          </div>
+        </header>
+
+        <section class="metrics-grid" id="metricsGrid" aria-label="Session metrics"></section>
+
+        <section class="view-grid" id="viewGrid" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

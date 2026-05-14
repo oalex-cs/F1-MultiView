@@ -1,0 +1,11 @@
+{
+  "name": "f1-race-engineer-console",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Block 2 replay engine for the F1 Race Engineer Console.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}
